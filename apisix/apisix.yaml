@@ -1,0 +1,9 @@
+# 방식 A / 기준선: 업스트림이 서비스명 app:8080 (DNS)
+routes:
+  - id: app
+    uri: /*
+    upstream:
+      type: roundrobin
+      nodes:
+        "app:8080": 1
+#END

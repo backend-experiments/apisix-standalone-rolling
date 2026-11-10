@@ -1,0 +1,9 @@
+# 방식 B: 업스트림 노드를 색깔 서비스로 직접 지정. 배포 스크립트가 이 파일의 노드를 바꾼다
+routes:
+  - id: app
+    uri: /*
+    upstream:
+      type: roundrobin
+      nodes:
+        "app_blue:8080": 1
+#END

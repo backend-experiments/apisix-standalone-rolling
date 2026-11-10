@@ -1,0 +1,6 @@
+ Container lab-app-1 Running 
+ Container lab-app-2 Creating 
+ Container lab-app-2 Created 
+ Container lab-app-2 Starting 
+ Container lab-app-2 Started 
+새 컨테이너가 12초 안에 healthy 가 되지 못함 → 새것 제거, 중단

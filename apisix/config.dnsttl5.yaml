@@ -1,0 +1,7 @@
+# DNS 캐시 TTL 을 5초로 덮어쓴 변형 (apisix.dns_resolver_valid). 기본은 DNS 서버가 준 TTL(Docker 내장 DNS 는 600초)
+apisix:
+  dns_resolver_valid: 5
+deployment:
+  role: data_plane
+  role_data_plane:
+    config_provider: yaml
