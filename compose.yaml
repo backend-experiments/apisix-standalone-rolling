@@ -9,7 +9,7 @@ x-app: &app
     retries: 3
     start_period: 120s
   restart: "no"
-  stop_grace_period: 30s
+  stop_grace_period: ${STOP_GRACE:-30s}
 
 services:
   apisix:

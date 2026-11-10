@@ -66,6 +66,7 @@ func main() {
 	})
 
 	srv := &http.Server{Addr: ":8080", Handler: mux}
+	done := make(chan struct{})
 	go func() {
 		sig := make(chan os.Signal, 1)
 		signal.Notify(sig, syscall.SIGTERM, syscall.SIGINT)
@@ -74,9 +75,13 @@ func main() {
 			ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 			defer cancel()
 			srv.Shutdown(ctx)
+			close(done)
 			return
 		}
 		os.Exit(0)
 	}()
-	log.Fatal(srv.ListenAndServe())
+	if err := srv.ListenAndServe(); err != http.ErrServerClosed {
+		log.Fatal(err)
+	}
+	<-done // Shutdown 이 진행 중 요청을 마칠 때까지 종료하지 않는다
 }

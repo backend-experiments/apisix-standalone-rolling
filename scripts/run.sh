@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 한 회 측정. 사용: run.sh <이름> <a|b> <rate> <총 초> <사전 초> -- <배포 명령...>
-# 환경: SLOW_RATE (지연 엔드포인트 부하 req/s, 0=없음) SLOW_MS (지연 ms)
+# 환경: OLD_SHUTDOWN(옛 컨테이너 종료 방식 graceful|immediate) SLOW_RATE (지연 엔드포인트 부하 req/s, 0=없음) SLOW_MS (지연 ms)
 source "$(dirname "$0")/lib.sh"
 name="$1"; method="$2"; rate="$3"; dur="$4"; pre="$5"; shift 6
 export RUN="$name"

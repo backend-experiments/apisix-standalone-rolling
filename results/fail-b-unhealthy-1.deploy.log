@@ -1,0 +1,10 @@
+active=app_blue idle=app_green
+ Container lab-app_green-1 Creating 
+ Container lab-app_green-1 Created 
+ Container lab-app_green-1 Starting 
+ Container lab-app_green-1 Started 
+새 컨테이너가 12초 안에 healthy 가 되지 못함 → 새것 제거, 중단 (apisix.yaml 은 건드리지 않음)
+ Container lab-app_green-1 Stopping 
+ Container lab-app_green-1 Stopped 
+ Container lab-app_green-1 Removing 
+ Container lab-app_green-1 Removed 
