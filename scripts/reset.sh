@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 랩을 초기 상태로 되돌린다. 사용: reset.sh <a|b> [apisix config 변형 파일]
+# 실험 구성을 초기 상태로 되돌린다. 사용: reset.sh <a|b> [apisix config 변형 파일]
 source "$(dirname "$0")/lib.sh"
 method="$1"
 docker compose down -v --remove-orphans -t 2 >/dev/null 2>&1

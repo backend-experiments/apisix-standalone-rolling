@@ -1,4 +1,4 @@
-# apisix-standalone-rolling-lab
+# apisix-standalone-rolling
 
 **compose 단일 노드에서 앞단 APISIX(standalone)를 두고, 배포 시점에만 컨테이너를 잠시 2개로 늘려 무중단 배포가 되는가.** 같은 앱을 3가지 배포 방식으로 바꿔 가며 실패 요청 수를 측정했습니다.
 
@@ -31,7 +31,7 @@ B 를 쓰려면 yaml 을 제자리에 쓰고, 쓰기 전에 스키마를 검증�
 - **standalone 은 파일을 1초 간격으로 확인합니다.** `conf/apisix.yaml` 끝에 `#END` 가 있어야 로드합니다. [배포 모드 문서](https://apisix.apache.org/docs/apisix/deployment-modes/)에 있고, 구현은 [config_yaml.lua](https://github.com/apache/apisix/blob/3.15.0/apisix/core/config_yaml.lua)입니다. `timer.every(1, ...)` 로 돌고, 파일 mtime 이 바뀌어야 다시 읽으며, 문법 오류면 로그만 남기고 반환합니다.
 - **도메인 노드는 요청마다 해석하고 1개만 고릅니다.** [init.lua](https://github.com/apache/apisix/blob/3.15.0/apisix/init.lua) 의 `parse_domain_in_route` 가 [utils/upstream.lua](https://github.com/apache/apisix/blob/3.15.0/apisix/utils/upstream.lua) 로 도메인을 해석하고, 답 가운데 1개만 노드로 씁니다. 그래서 요청마다 노드가 1개라 재시도할 다른 노드가 없습니다.
 - **DNS 캐시 TTL 은 서버가 준 값이고, 덮어쓰려면 `apisix.dns_resolver_valid` 를 씁니다.** 근거는 [core/utils.lua](https://github.com/apache/apisix/blob/3.15.0/apisix/core/utils.lua), [config.yaml.example](https://github.com/apache/apisix/blob/3.15.0/conf/config.yaml.example)입니다(`# dns_resolver_valid: 30` 이 있고 기본은 주석). 해석기는 [lua-resty-dns-client](https://github.com/Kong/lua-resty-dns-client) 계열입니다.
-- **Docker 내장 DNS(127.0.0.11)가 주는 TTL 은 600초입니다.** 이 랩에서 `dig` 로 확인했습니다. 동작은 [bridge 네트워크 문서](https://docs.docker.com/engine/network/drivers/bridge/)를 참고합니다.
+- **Docker 내장 DNS(127.0.0.11)가 주는 TTL 은 600초입니다.** 이 실험에서 `dig` 로 확인했습니다. 동작은 [bridge 네트워크 문서](https://docs.docker.com/engine/network/drivers/bridge/)를 참고합니다.
 - **`up --scale` · `--no-recreate`.** [docker compose up](https://docs.docker.com/reference/cli/docker/compose/up/) 문서에 따르면 `--no-recreate` 로 옛 컨테이너를 두고 새 컨테이너만 추가됩니다.
 
 ## 3. 무엇을 측정하나
@@ -64,7 +64,7 @@ scripts/summarize.py                                                            
 python3 scripts/reload_probe.py inplace 12                                           # 측정 1
 ```
 
-방식 B 의 최종 1개 유지는 `app_blue` / `app_green` 서비스 2개를 번갈아 쓰는 방식입니다. 배포가 끝나면 쓰던 쪽을 `rm` 하므로 컨테이너는 1개입니다. (대안으로 고정 이름이 필요하면 네트워크 별칭을 새 컨테이너에 붙이는 방법이 있으나 이 랩에서는 측정하지 않았습니다.)
+방식 B 의 최종 1개 유지는 `app_blue` / `app_green` 서비스 2개를 번갈아 쓰는 방식입니다. 배포가 끝나면 쓰던 쪽을 `rm` 하므로 컨테이너는 1개입니다. (대안으로 고정 이름이 필요하면 네트워크 별칭을 새 컨테이너에 붙이는 방법이 있으나 이 실험에서는 측정하지 않았습니다.)
 
 ## 5. 결과
 
@@ -143,7 +143,7 @@ compose 의 종료 대기(`stop_grace_period`, 기본 10초)는 graceful 앱에�
 
 앞단은 호스트 포트 1개를 점유한 컨테이너 1개입니다. 재생성·재시작하는 동안 포트를 받을 프로세스가 없습니다. 위 방식은 **뒤쪽 앱**만 교체합니다.
 
-APISIX 를 무중단으로 바꾸려면 그 앞에 LB 가 있고 APISIX 가 멤버 2개 이상이어야 합니다(한쪽을 제외한 뒤 갱신하고 되돌리는 롤링). 단일 노드 compose 에서는 프로세스 2개가 같은 호스트 포트를 쓸 수 없으므로 호스트 앞에 별도 LB(예: 다른 포트를 받는 프록시)가 필요합니다. **컨테이너 재시작은 50 req/s 에서 약 1초, 51건 실패**(1회)였고 `apisix reload` 는 0건(1회)이었습니다. reload 는 포트를 유지하므로 설정 변경에는 쓸 수 있지만 이미지 교체에는 쓸 수 없습니다. 재시작 순단 1초는 이 랩의 기동이 빠른 APISIX 기준이며, 호스트 포트를 쥔 프로세스가 사라지는 구간이 있다는 사실이 핵심입니다.
+APISIX 를 무중단으로 바꾸려면 그 앞에 LB 가 있고 APISIX 가 멤버 2개 이상이어야 합니다(한쪽을 제외한 뒤 갱신하고 되돌리는 롤링). 단일 노드 compose 에서는 프로세스 2개가 같은 호스트 포트를 쓸 수 없으므로 호스트 앞에 별도 LB(예: 다른 포트를 받는 프록시)가 필요합니다. **컨테이너 재시작은 50 req/s 에서 약 1초, 51건 실패**(1회)였고 `apisix reload` 는 0건(1회)이었습니다. reload 는 포트를 유지하므로 설정 변경에는 쓸 수 있지만 이미지 교체에는 쓸 수 없습니다. 재시작 순단 1초는 이 실험의 기동이 빠른 APISIX 기준이며, 호스트 포트를 쥔 프로세스가 사라지는 구간이 있다는 사실이 핵심입니다.
 
 ## 7. 한계
 
