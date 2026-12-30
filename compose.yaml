@@ -1,0 +1,39 @@
+name: apisix-standalone-rolling
+
+x-app: &app
+  image: apisix-standalone-rolling-app:local
+  environment:
+    VERSION: ${APP_VERSION:-v1}
+    STARTUP_DELAY: ${STARTUP_DELAY:-0}
+    STARTUP_FAILURE: ${STARTUP_FAILURE:-}
+    SHUTDOWN: ${SHUTDOWN:-immediate}
+  healthcheck:
+    test: ["CMD", "/app", "healthcheck"]
+    interval: 1s
+    timeout: 1s
+    retries: 2
+    start_period: 60s
+    start_interval: 1s   # 기본값 5초면 앱 기동 시간이 아니라 확인 주기가 측정된다
+  restart: "no"
+  stop_grace_period: ${STOP_GRACE:-30s}
+
+services:
+  apisix:
+    image: apache/apisix:3.21.0-debian
+    volumes:
+      - ./.runtime/config.yaml:/usr/local/apisix/conf/config.yaml:ro
+      - ./.runtime/apisix.yaml:/usr/local/apisix/conf/apisix.yaml:ro
+    ports:
+      - "127.0.0.1:9080:9080"
+
+  # 컨테이너 재생성 · DNS 기반 전환이 사용하는 서비스
+  app: *app
+
+  # 블루-그린 전환이 번갈아 사용하는 서비스
+  app_blue: *app
+  app_green: *app
+
+  load:
+    image: apisix-standalone-rolling-load:local
+    volumes:
+      - ./reports:/reports

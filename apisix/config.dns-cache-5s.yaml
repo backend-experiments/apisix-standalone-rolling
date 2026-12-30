@@ -1,0 +1,7 @@
+# DNS 캐시 시간을 5초로 지정. 지정하지 않으면 DNS 서버가 준 TTL 을 사용
+apisix:
+  dns_resolver_valid: 5
+deployment:
+  role: data_plane
+  role_data_plane:
+    config_provider: yaml

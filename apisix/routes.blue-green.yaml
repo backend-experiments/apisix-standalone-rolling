@@ -1,0 +1,9 @@
+# 블루-그린 전환: 배포 스크립트가 업스트림의 서비스 이름을 바꾼다
+routes:
+  - id: app
+    uri: /*
+    upstream:
+      type: roundrobin
+      nodes:
+        "app_blue:8000": 1
+#END

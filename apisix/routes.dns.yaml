@@ -1,0 +1,9 @@
+# 컨테이너 재생성 · DNS 기반 전환: 업스트림을 서비스 이름으로 고정
+routes:
+  - id: app
+    uri: /*
+    upstream:
+      type: roundrobin
+      nodes:
+        "app:8000": 1
+#END
