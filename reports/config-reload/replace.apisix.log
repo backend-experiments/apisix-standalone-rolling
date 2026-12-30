@@ -1,0 +1,35 @@
+2026/12/30 13:51:46 [warn] 1#1: [lua] config_yaml.lua:241: read_apisix_config(): config file /usr/local/apisix/conf/apisix.yaml reloaded.
+nginx: [warn] [lua] config_yaml.lua:241: read_apisix_config(): config file /usr/local/apisix/conf/apisix.yaml reloaded.
+2026/12/30 13:51:50 [warn] 51#51: *309 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:51:50 [warn] 56#56: *313 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:51:50 [warn] 50#50: *318 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:51:50 [warn] 49#49: *323 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:51:50 [warn] 52#52: *334 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:52:11 [warn] 1#1: [lua] config_yaml.lua:241: read_apisix_config(): config file /usr/local/apisix/conf/apisix.yaml reloaded.
+nginx: [warn] [lua] config_yaml.lua:241: read_apisix_config(): config file /usr/local/apisix/conf/apisix.yaml reloaded.
+2026/12/30 13:52:15 [warn] 52#52: *316 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:52:15 [warn] 50#50: *321 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:52:15 [warn] 49#49: *333 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:52:15 [warn] 55#55: *325 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:52:15 [warn] 51#51: *344 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:52:35 [warn] 1#1: [lua] config_yaml.lua:241: read_apisix_config(): config file /usr/local/apisix/conf/apisix.yaml reloaded.
+nginx: [warn] [lua] config_yaml.lua:241: read_apisix_config(): config file /usr/local/apisix/conf/apisix.yaml reloaded.
+2026/12/30 13:52:39 [warn] 49#49: *320 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:52:39 [warn] 52#52: *325 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:52:39 [warn] 51#51: *330 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:52:39 [warn] 50#50: *348 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:52:39 [warn] 55#55: *343 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:53:00 [warn] 1#1: [lua] config_yaml.lua:241: read_apisix_config(): config file /usr/local/apisix/conf/apisix.yaml reloaded.
+nginx: [warn] [lua] config_yaml.lua:241: read_apisix_config(): config file /usr/local/apisix/conf/apisix.yaml reloaded.
+2026/12/30 13:53:04 [warn] 56#56: *317 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:53:04 [warn] 49#49: *322 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:53:04 [warn] 52#52: *340 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:53:04 [warn] 50#50: *327 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:53:04 [warn] 51#51: *332 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:53:25 [warn] 1#1: [lua] config_yaml.lua:241: read_apisix_config(): config file /usr/local/apisix/conf/apisix.yaml reloaded.
+nginx: [warn] [lua] config_yaml.lua:241: read_apisix_config(): config file /usr/local/apisix/conf/apisix.yaml reloaded.
+2026/12/30 13:53:29 [warn] 59#59: *332 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:53:29 [warn] 49#49: *334 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:53:29 [warn] 50#50: *339 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:53:29 [warn] 51#51: *333 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:53:29 [warn] 52#52: *350 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer

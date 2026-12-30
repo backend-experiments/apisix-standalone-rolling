@@ -1,0 +1,10 @@
+1798635841341,main_load_start
+1798635851363,command_start
+1798635851599,new_started
+1798635856923,new_healthy
+1798635857005,upstream_written
+1798635858208,switch_confirmed
+1798635865323,old_remove
+1798635865530,old_removed
+1798635865605,command_exit_0
+1798635901326,main_load_end

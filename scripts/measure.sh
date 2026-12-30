@@ -20,16 +20,23 @@ deploy() {
   esac
 }
 
+# 설정 반영을 측정한다. 앞선 파일 교체의 영향을 받지 않게 매번 초기화한다. probe_config <방법> <반복 횟수> [첫 회차 번호]
+probe_config() {
+  echo "$(date +%H:%M:%S) config-reload/$1 ${3:-}"
+  scripts/reset.sh dns || return 1
+  python3 scripts/config_reload_probe.py "$@" >> "reports/config-reload/$1.jsonl"
+  docker compose logs --no-log-prefix apisix 2>&1 | grep -E 'apisix.yaml|failed to check' | grep -v 'GET /' >> "reports/config-reload/$1.apisix.log"
+}
+
 scripts/record-environment.sh || exit 1
 for measurement in ${*:-deploy startup-failure long-requests gateway config-reload}; do
   if [ "$measurement" = config-reload ]; then
     mkdir -p reports/config-reload
-    scripts/reset.sh dns || exit 1
-    for spec in overwrite:12 replace:5 syntax-error:3 schema-error:3; do
-      echo "$(date +%H:%M:%S) config-reload/${spec%:*}"
-      python3 scripts/config_reload_probe.py "${spec%:*}" "${spec#*:}" > "reports/config-reload/${spec%:*}.jsonl"
-    done
-    docker compose logs --no-log-prefix apisix 2>&1 | grep -E 'apisix.yaml|failed to check' | grep -v 'GET /' > reports/config-reload/apisix.log
+    rm -f reports/config-reload/*
+    probe_config overwrite 12
+    for round in 1 2 3 4 5; do probe_config replace 1 "$round"; done
+    probe_config syntax-error 3
+    probe_config schema-error 3
     continue
   fi
   for round in $(seq 1 "$ROUNDS"); do

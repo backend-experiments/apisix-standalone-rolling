@@ -1,0 +1,6 @@
+Docker 29.9.2 linux/arm64
+Compose 5.7.0
+APISIX 3.21.0
+APISIX 워커 4개
+서비스 이름 app 의 DNS 응답 (이름, TTL, 종류, IP):
+app.			600	IN	A	172.19.0.4

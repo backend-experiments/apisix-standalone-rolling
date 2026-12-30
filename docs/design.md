@@ -52,8 +52,8 @@ flowchart LR
 | 동작 | 배포 방식에 미치는 영향 | 근거 |
 |---|---|---|
 | standalone 모드는 `apisix.yaml` 의 수정 시각(mtime)을 1초마다 확인하고, 바뀌었을 때만 다시 읽음. 파일 끝에 `#END` 가 있어야 하고 문법 오류면 로그만 남김 | 재시작 없이 업스트림 교체 가능 | [배포 모드 문서](https://apisix.apache.org/docs/apisix/deployment-modes/), [config_yaml.lua](https://github.com/apache/apisix/blob/3.21.0/apisix/core/config_yaml.lua) |
-| 업스트림 노드가 도메인이면 조회한 IP 가운데 1개만 노드로 사용 | 연결에 실패해도 재시도할 다른 노드가 없음 | [init.lua](https://github.com/apache/apisix/blob/3.21.0/apisix/init.lua), [utils/upstream.lua](https://github.com/apache/apisix/blob/3.21.0/apisix/utils/upstream.lua) |
-| DNS 캐시 시간은 DNS 서버가 준 TTL 이고 `apisix.dns_resolver_valid` 로 덮어씀 | 캐시가 남아 있는 동안 제거한 컨테이너의 IP 를 사용 | [core/utils.lua](https://github.com/apache/apisix/blob/3.21.0/apisix/core/utils.lua), [config.yaml.example](https://github.com/apache/apisix/blob/3.21.0/conf/config.yaml.example), [lua-resty-dns-client](https://github.com/Kong/lua-resty-dns-client) |
+| 업스트림 노드가 도메인이면 조회한 IP 가운데 1개만 노드로 사용 | 연결에 실패해도 재시도할 다른 노드가 없음 | [init.lua](https://github.com/apache/apisix/blob/3.21.0/apisix/init.lua), [utils/upstream.lua](https://github.com/apache/apisix/blob/3.21.0/apisix/utils/upstream.lua), [core/dns/client.lua](https://github.com/apache/apisix/blob/3.21.0/apisix/core/dns/client.lua) |
+| DNS 캐시 시간은 DNS 서버가 준 TTL 이고 `apisix.dns_resolver_valid` 로 덮어씀 | 캐시가 남아 있는 동안 제거한 컨테이너의 IP 를 사용 | [core/utils.lua](https://github.com/apache/apisix/blob/3.21.0/apisix/core/utils.lua), [config.yaml.example](https://github.com/apache/apisix/blob/3.21.0/conf/config.yaml.example), [lua-resty-dns-client](https://github.com/Kong/lua-resty-dns-client)(APISIX 가 쓰는 `api7-lua-resty-dns-client` 의 원본) |
 | Docker 내장 DNS(127.0.0.11)가 준 TTL 은 600초 (`reports/environment.txt`) | DNS 캐시 기본값이 600초 | [bridge 네트워크 문서](https://docs.docker.com/engine/network/drivers/bridge/) |
 | `up --scale app=2 --no-recreate` 는 기존 컨테이너를 유지하고 새 컨테이너만 추가 | 배포 중에만 2개로 확장 가능 | [docker compose up](https://docs.docker.com/reference/cli/docker/compose/up/) |
 
@@ -61,7 +61,7 @@ flowchart LR
 
 `docker compose up -d --no-deps app` 으로 서비스 하나만 다시 만듭니다. [Docker 공식 문서](https://docs.docker.com/compose/how-tos/production/)가 단일 서버에서 앱을 다시 배포할 때 안내하는 명령입니다.
 
-기존 컨테이너가 제거된 뒤 새 앱이 포트를 열 때까지 요청을 받을 컨테이너가 없습니다.
+기존 컨테이너가 제거된 뒤 새 앱이 포트를 열 때까지 요청을 받을 컨테이너가 없습니다. 그 사이에 APISIX 가 서비스 이름을 조회하면 IP 를 얻지 못합니다. APISIX 이미지에 포함된 DNS 클라이언트(`resty/dns/client.lua`)는 「이름 없음」 응답을 기본 30초 동안 캐시합니다. 이 기본값은 측정 결과를 해석하면서 소스에서 확인했습니다. 실제로 이 응답을 받았는지는 로그로 확인하지 않아, 배포 뒤에 발생한 503 응답의 원인으로 추정합니다.
 
 ## DNS 기반 전환
 

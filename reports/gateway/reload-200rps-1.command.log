@@ -1,0 +1,2 @@
+/usr/local/openresty//luajit/bin/luajit ./apisix/cli/apisix.lua reload
+2026/12/30 13:44:04 [notice] 92#92: signal process started

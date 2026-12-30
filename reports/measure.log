@@ -1,0 +1,87 @@
+Docker 29.9.2 linux/arm64
+Compose 5.7.0
+APISIX 3.21.0
+APISIX 워커 4개
+서비스 이름 app 의 DNS 응답 (이름, TTL, 종류, IP):
+app.			600	IN	A	172.19.0.4
+21:41:37 deploy/recreate-50rps-1
+21:42:44 deploy/dns-50rps-1
+21:43:51 deploy/dns-cache-5s-50rps-1
+21:44:57 deploy/blue-green-50rps-1
+21:46:03 deploy/recreate-200rps-1
+21:47:10 deploy/dns-200rps-1
+21:48:47 deploy/dns-cache-5s-200rps-1
+21:49:54 deploy/blue-green-200rps-1
+21:51:01 deploy/recreate-50rps-2
+21:52:07 deploy/dns-50rps-2
+21:53:13 deploy/dns-cache-5s-50rps-2
+21:54:19 deploy/blue-green-50rps-2
+21:55:26 deploy/recreate-200rps-2
+21:56:33 deploy/dns-200rps-2
+21:58:10 deploy/dns-cache-5s-200rps-2
+21:59:17 deploy/blue-green-200rps-2
+22:00:24 deploy/recreate-50rps-3
+22:01:30 deploy/dns-50rps-3
+22:02:49 deploy/dns-cache-5s-50rps-3
+22:03:55 deploy/blue-green-50rps-3
+22:05:01 deploy/recreate-200rps-3
+22:06:08 deploy/dns-200rps-3
+22:07:20 deploy/dns-cache-5s-200rps-3
+22:08:27 deploy/blue-green-200rps-3
+22:09:34 startup-failure/recreate-exit-1
+22:10:28 startup-failure/dns-exit-1
+22:11:19 startup-failure/dns-cache-5s-exit-1
+22:12:10 startup-failure/blue-green-exit-1
+22:13:01 startup-failure/recreate-unhealthy-1
+22:13:53 startup-failure/dns-unhealthy-1
+22:14:54 startup-failure/dns-cache-5s-unhealthy-1
+22:15:55 startup-failure/blue-green-unhealthy-1
+22:16:46 startup-failure/recreate-exit-2
+22:17:40 startup-failure/dns-exit-2
+22:18:31 startup-failure/dns-cache-5s-exit-2
+22:19:22 startup-failure/blue-green-exit-2
+22:20:13 startup-failure/recreate-unhealthy-2
+22:21:04 startup-failure/dns-unhealthy-2
+22:22:05 startup-failure/dns-cache-5s-unhealthy-2
+22:23:07 startup-failure/blue-green-unhealthy-2
+22:23:59 startup-failure/recreate-exit-3
+22:24:52 startup-failure/dns-exit-3
+22:25:44 startup-failure/dns-cache-5s-exit-3
+22:26:35 startup-failure/blue-green-exit-3
+22:27:26 startup-failure/recreate-unhealthy-3
+22:28:17 startup-failure/dns-unhealthy-3
+22:29:08 startup-failure/dns-cache-5s-unhealthy-3
+22:30:09 startup-failure/blue-green-unhealthy-3
+22:31:00 long-requests/immediate-wait0s-grace30s-request10s-1
+22:31:56 long-requests/immediate-wait11s-grace30s-request10s-1
+22:32:52 long-requests/graceful-wait0s-grace30s-request10s-1
+22:33:48 long-requests/graceful-wait0s-grace10s-request15s-1
+22:34:49 long-requests/immediate-wait0s-grace30s-request10s-2
+22:35:45 long-requests/immediate-wait11s-grace30s-request10s-2
+22:36:40 long-requests/graceful-wait0s-grace30s-request10s-2
+22:37:36 long-requests/graceful-wait0s-grace10s-request15s-2
+22:38:37 long-requests/immediate-wait0s-grace30s-request10s-3
+22:39:33 long-requests/immediate-wait11s-grace30s-request10s-3
+22:40:29 long-requests/graceful-wait0s-grace30s-request10s-3
+22:41:25 long-requests/graceful-wait0s-grace10s-request15s-3
+22:42:26 gateway/reload-50rps-1
+22:43:07 gateway/restart-50rps-1
+22:43:48 gateway/reload-200rps-1
+22:44:29 gateway/restart-200rps-1
+22:45:11 gateway/reload-50rps-2
+22:45:52 gateway/restart-50rps-2
+22:46:33 gateway/reload-200rps-2
+22:47:15 gateway/restart-200rps-2
+22:47:57 gateway/reload-50rps-3
+22:48:38 gateway/restart-50rps-3
+22:49:19 gateway/reload-200rps-3
+22:50:00 gateway/restart-200rps-3
+22:50:42 config-reload/overwrite 
+22:51:44 config-reload/replace 1
+22:52:08 config-reload/replace 2
+22:52:33 config-reload/replace 3
+22:52:58 config-reload/replace 4
+22:53:23 config-reload/replace 5
+22:53:48 config-reload/syntax-error 
+22:54:25 config-reload/schema-error 
+측정 완료

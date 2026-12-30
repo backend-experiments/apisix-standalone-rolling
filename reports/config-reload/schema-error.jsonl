@@ -1,0 +1,3 @@
+{"method": "schema-error", "round": 1, "status_counts": {"200": 40, "404": 161}, "recovered_s": 0.851}
+{"method": "schema-error", "round": 2, "status_counts": {"200": 63, "404": 138}, "recovered_s": 1.55}
+{"method": "schema-error", "round": 3, "status_counts": {"200": 33, "404": 170}, "recovered_s": 0.621}

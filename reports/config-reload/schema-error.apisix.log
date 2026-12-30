@@ -1,0 +1,52 @@
+2026/12/30 13:54:28 [warn] 1#1: [lua] config_yaml.lua:241: read_apisix_config(): config file /usr/local/apisix/conf/apisix.yaml reloaded.
+nginx: [warn] [lua] config_yaml.lua:241: read_apisix_config(): config file /usr/local/apisix/conf/apisix.yaml reloaded.
+2026/12/30 13:54:32 [warn] 52#52: *354 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:33 [warn] 49#49: *403 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:33 [warn] 55#55: *415 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:33 [warn] 51#51: *411 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:33 [warn] 50#50: *420 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:37 [warn] 51#51: *718 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:37 [warn] 50#50: *726 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:37 [warn] 52#52: *734 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:37 [error] 51#51: *540 [lua] config_yaml.lua:364: failed to check item data of [routes] err:allOf 1 failed: value should match only one schema, but matches none, key: /routes/app, context: ngx.timer
+2026/12/30 13:54:37 [error] 50#50: *552 [lua] config_yaml.lua:364: failed to check item data of [routes] err:allOf 1 failed: value should match only one schema, but matches none, key: /routes/app, context: ngx.timer
+2026/12/30 13:54:37 [error] 52#52: *564 [lua] config_yaml.lua:364: failed to check item data of [routes] err:allOf 1 failed: value should match only one schema, but matches none, key: /routes/app, context: ngx.timer
+2026/12/30 13:54:38 [warn] 49#49: *781 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:38 [warn] 55#55: *785 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:38 [error] 49#49: *576 [lua] config_yaml.lua:364: failed to check item data of [routes] err:allOf 1 failed: value should match only one schema, but matches none, key: /routes/app, context: ngx.timer
+2026/12/30 13:54:38 [error] 55#55: *834 [lua] config_yaml.lua:364: failed to check item data of [routes] err:allOf 1 failed: value should match only one schema, but matches none, key: /routes/app, context: ngx.timer
+2026/12/30 13:54:42 [warn] 49#49: *1230 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:42 [warn] 50#50: *1238 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:42 [warn] 51#51: *1247 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:42 [warn] 52#52: *1251 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:43 [warn] 55#55: *1323 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:47 [warn] 49#49: *1601 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:47 [warn] 50#50: *1609 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:47 [warn] 55#55: *1616 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:47 [error] 55#55: *1394 [lua] config_yaml.lua:364: failed to check item data of [routes] err:allOf 1 failed: value should match only one schema, but matches none, key: /routes/app, context: ngx.timer
+2026/12/30 13:54:47 [warn] 51#51: *1629 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:47 [warn] 52#52: *1621 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:47 [error] 50#50: *1418 [lua] config_yaml.lua:364: failed to check item data of [routes] err:allOf 1 failed: value should match only one schema, but matches none, key: /routes/app, context: ngx.timer
+2026/12/30 13:54:47 [error] 51#51: *1406 [lua] config_yaml.lua:364: failed to check item data of [routes] err:allOf 1 failed: value should match only one schema, but matches none, key: /routes/app, context: ngx.timer
+2026/12/30 13:54:47 [error] 52#52: *1430 [lua] config_yaml.lua:364: failed to check item data of [routes] err:allOf 1 failed: value should match only one schema, but matches none, key: /routes/app, context: ngx.timer
+2026/12/30 13:54:47 [error] 49#49: *1442 [lua] config_yaml.lua:364: failed to check item data of [routes] err:allOf 1 failed: value should match only one schema, but matches none, key: /routes/app, context: ngx.timer
+2026/12/30 13:54:51 [warn] 55#55: *1998 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:51 [warn] 52#52: *2007 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:51 [warn] 51#51: *2008 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:52 [warn] 50#50: *2126 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:52 [warn] 49#49: *2131 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:56 [warn] 49#49: *2418 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:56 [warn] 52#52: *2426 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:56 [warn] 51#51: *2431 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:56 [warn] 55#55: *2441 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:56 [error] 55#55: *2294 [lua] config_yaml.lua:364: failed to check item data of [routes] err:allOf 1 failed: value should match only one schema, but matches none, key: /routes/app, context: ngx.timer
+2026/12/30 13:54:56 [error] 51#51: *2282 [lua] config_yaml.lua:364: failed to check item data of [routes] err:allOf 1 failed: value should match only one schema, but matches none, key: /routes/app, context: ngx.timer
+2026/12/30 13:54:56 [error] 52#52: *2318 [lua] config_yaml.lua:364: failed to check item data of [routes] err:allOf 1 failed: value should match only one schema, but matches none, key: /routes/app, context: ngx.timer
+2026/12/30 13:54:56 [error] 49#49: *2330 [lua] config_yaml.lua:364: failed to check item data of [routes] err:allOf 1 failed: value should match only one schema, but matches none, key: /routes/app, context: ngx.timer
+2026/12/30 13:54:57 [warn] 50#50: *2489 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:54:57 [error] 50#50: *2306 [lua] config_yaml.lua:364: failed to check item data of [routes] err:allOf 1 failed: value should match only one schema, but matches none, key: /routes/app, context: ngx.timer
+2026/12/30 13:55:01 [warn] 50#50: *2883 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:55:01 [warn] 49#49: *2891 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:55:01 [warn] 51#51: *2901 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:55:01 [warn] 52#52: *2896 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer
+2026/12/30 13:55:01 [warn] 55#55: *2914 [lua] config_yaml.lua:241: config file /usr/local/apisix/conf/apisix.yaml reloaded., context: ngx.timer

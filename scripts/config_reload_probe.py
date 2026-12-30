@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """apisix.yaml 변경이 재시작 없이 반영되는지, 몇 초 걸리는지 측정한다. 시각은 호스트의 시계 하나로 기록한다.
 
-사용: config_reload_probe.py <방법> <반복 횟수>
+사용: config_reload_probe.py <방법> <반복 횟수> [첫 회차 번호]
+방법을 바꿀 때마다, replace 는 회차마다 reset.sh dns 로 초기화한 뒤 실행한다. 파일을 교체하면 이후의 쓰기도 감지되지 않는다.
   overwrite     같은 파일에 덮어쓰기 (inode 유지)
   replace       임시 파일을 쓴 뒤 rename (inode 변경)
   syntax-error  yaml 문법 오류를 5초 동안 둔 뒤 정상 파일로 덮어쓰기
@@ -57,11 +58,12 @@ def in_container():
     return int(out.split("\n")[0]), rev and int(rev.group(1))
 
 method, count = sys.argv[1], int(sys.argv[2])
+start = int(sys.argv[3]) if len(sys.argv) > 3 else 1
 write(VALID % 0)
 if wait_revision(0, 20) is None:
     sys.exit("초기 설정이 반영되지 않음")
 time.sleep(2.2)  # 수정 시각의 단위가 1초라 앞선 쓰기와 구분되게 한다
-for i in range(1, count + 1):
+for i in range(start, start + count):
     res = {"method": method, "round": i}
     if method in BROKEN:
         write(BROKEN[method])
